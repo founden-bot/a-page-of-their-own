@@ -1,0 +1,372 @@
+{
+ "approval": {
+  "toolUseId": "tooluse_fw8bfH3i8SpmpOZYNNUEuN",
+  "tool": "update_opportunity_enhanced",
+  "payload": {
+   "Identifier": "O16607860",
+   "OpportunityType": "Net New Business",
+   "PrimaryNeedsFromAws": [
+    "Co-Sell - Architectural Validation"
+   ],
+   "Customer": {
+    "Account": {
+     "CompanyName": "Tidewater Cold Storage",
+     "Industry": "Transportation and Logistics",
+     "WebsiteUrl": "https://tidewater-cold-storage-9dbca128.example.com",
+     "Address": {
+      "City": "Norfolk",
+      "StateOrRegion": "Virginia",
+      "PostalCode": "23510",
+      "CountryCode": "US"
+     }
+    },
+    "Contacts": [
+     {
+      "FirstName": "Dana",
+      "LastName": "Whitlock",
+      "BusinessTitle": "VP Operations",
+      "Email": "dana.whitlock@example.com"
+     },
+     {
+      "FirstName": "Luis",
+      "LastName": "Ortega",
+      "BusinessTitle": "CFO"
+     }
+    ]
+   },
+   "LifeCycle": {
+    "TargetCloseDate": "2027-01-29",
+    "NextSteps": "01/06/27: Call with Priya Shah to walk through the Night Watch design. Owner: Priya Shah. Customer: Dana Whitlock, VP Operations."
+   },
+   "Project": {
+    "Title": "Tidewater Cold Storage freezer-door IoT monitoring",
+    "CustomerBusinessProblem": "Tidewater Cold Storage loses product when freezer doors are left open and no one is told until morning. Today someone checks the temperature log the next day. This year that cost them 2 loads of shrimp at about $38,000 a load, roughly $76,000 a year, across about 1 cold store. Why now: they want it working before their busiest shrimp season, so it has to be running by 02/26/2027; work starts by 01/29/2027. Decision makers: Dana Whitlock, VP Operations, and Luis Ortega, CFO, must agree. Contracting: on their AWS bill through AWS Marketplace; they are already on AWS. First site: Norfolk, VA 23510, United States. AWS services the customer will adopt: AWS IoT Core, AWS IoT Greengrass, Amazon SNS, Amazon Timestream.",
+    "CustomerUseCase": "IOT",
+    "DeliveryModels": [
+     "Managed Services"
+    ],
+    "OtherSolutionDescription": "Night Watch is our managed service: sensors on every door and freezer, a phone call to whoever is on duty within one minute, and an hourly temperature record kept for 3 years, delivered on AWS IoT Core, AWS IoT Greengrass, Amazon SNS and Amazon Timestream.",
+    "ExpectedCustomerSpend": [
+     {
+      "Amount": "1400",
+      "CurrencyCode": "USD",
+      "Frequency": "Monthly",
+      "TargetCompany": "AWS"
+     }
+    ]
+   },
+   "RelatedEntityIdentifiers": {
+    "AwsProducts": [
+     "AWSIoTCore",
+     "AWSIoTGreengrass",
+     "AmazonSNS",
+     "AmazonTimestream"
+    ],
+    "Solutions": [],
+    "AwsMarketplaceSolutions": [],
+    "AwsMarketplaceProducts": [],
+    "AwsMarketplaceOffers": [],
+    "AwsMarketplaceOfferSets": []
+   },
+   "OpportunityTeam": [
+    {
+     "FirstName": "Priya",
+     "LastName": "Shah",
+     "BusinessTitle": "OpportunityOwner",
+     "Email": "partner-njw2nvy3dyw26@example.com"
+    }
+   ]
+  }
+ },
+ "record": {
+  "Arn": "arn:aws:partnercentral:us-east-1:111122223333:catalog/Sandbox/opportunity/O16607860",
+  "Catalog": "Sandbox",
+  "CreatedDate": "2026-12-25T09:36:19Z",
+  "Customer": {
+   "Account": {
+    "Address": {
+     "CountryCode": "US"
+    },
+    "CompanyName": "Tidewater Cold Storage",
+    "Industry": "Transportation and Logistics",
+    "WebsiteUrl": "https://tidewater-cold-storage-9dbca128.example.com"
+   },
+   "Contacts": []
+  },
+  "Id": "O16607860",
+  "LastModifiedDate": "2026-12-25T09:36:19.090Z",
+  "LifeCycle": {
+   "ReviewStatus": "Pending Submission",
+   "Stage": "Prospect",
+   "TargetCloseDate": "2027-03-25"
+  },
+  "Marketing": {
+   "Source": "None"
+  },
+  "NationalSecurity": "No",
+  "OpportunityTeam": [
+   {
+    "BusinessTitle": "OpportunityOwner",
+    "Email": "partner-njw2nvy3dyw26@example.com",
+    "FirstName": "Founden",
+    "LastName": "Team"
+   }
+  ],
+  "OpportunityType": "Net New Business",
+  "Project": {
+   "CustomerBusinessProblem": "Freezer doors left open cost us two loads of shrimp this year and nobody was told until morning.",
+   "ExpectedCustomerSpend": [],
+   "Title": "Converted from Lead"
+  },
+  "RelatedEntityIdentifiers": {
+   "AwsMarketplaceOfferSets": [],
+   "AwsMarketplaceOffers": [],
+   "AwsMarketplaceProducts": [],
+   "AwsMarketplaceSolutions": [],
+   "AwsProducts": [],
+   "Solutions": []
+  }
+ },
+ "facts": [
+  {
+   "ref": "L1",
+   "from": "AWS",
+   "kind": null,
+   "at": "2026-12-22",
+   "text": "Dana Whitlock, VP Operations at Tidewater Cold Storage, dana.whitlock@example.com. Asked a question at \"Keeping food safe with IoT\" on December 22, 2026: \"Freezer doors left open cost us two loads of shrimp this year and nobody was told until morning.\""
+  },
+  {
+   "ref": "L2",
+   "from": "AWS",
+   "kind": null,
+   "at": "2026-12-22",
+   "text": "Tidewater Cold Storage is in United States. Industry: Transportation and Logistics. On AWS: evaluating."
+  },
+  {
+   "ref": "C1",
+   "from": "customer",
+   "kind": "cost",
+   "at": "2026-12-25T09:35:22.587Z",
+   "text": "What it costs them now, in their words: \"This year it cost us 2 loads of shrimp at about $38,000 a load.\" That is $76,000 a year. It is about 1 cold store."
+  },
+  {
+   "ref": "C2",
+   "from": "customer",
+   "kind": "today",
+   "at": "2026-12-25T09:35:23.587Z",
+   "text": "How they find out today: \"Someone checks the temperature log next day\"."
+  },
+  {
+   "ref": "C3",
+   "from": "customer",
+   "kind": "why",
+   "at": "2026-12-25T09:35:24.587Z",
+   "text": "Why now: \"We want it working before our busiest shrimp season\". It has to be working by February 26, 2027. For that the work starts by January 29, 2027, so January 29, 2027 is the target close date, the last day to sign."
+  },
+  {
+   "ref": "C4",
+   "from": "customer",
+   "kind": "who",
+   "at": "2026-12-25T09:35:25.587Z",
+   "text": "Who else has to agree: Luis Ortega, CFO."
+  },
+  {
+   "ref": "C5",
+   "from": "customer",
+   "kind": "buy",
+   "at": "2026-12-25T09:35:26.587Z",
+   "text": "How they want to buy it: \"On our AWS bill, through AWS Marketplace\". Is Tidewater Cold Storage on AWS already? \"Yes\"."
+  },
+  {
+   "ref": "C6",
+   "from": "customer",
+   "kind": "asked",
+   "at": "2026-12-25T09:35:27.587Z",
+   "text": "Asked: \"Does the alarm still go out if our internet is down?\" Our page answered: \"Yes. The box on site keeps watching when your internet is down, and it then calls over the mobile network.\""
+  },
+  {
+   "ref": "C7",
+   "from": "customer",
+   "kind": "where",
+   "at": "2026-12-25T09:35:28.587Z",
+   "text": "The first building to look at is in Norfolk, VA 23510, United States."
+  },
+  {
+   "ref": "C8",
+   "from": "customer",
+   "kind": "call",
+   "at": "2026-12-25T09:35:29.587Z",
+   "text": "Dana Whitlock picked a call with Priya Shah: January 6, 2027 at 10:00."
+  },
+  {
+   "ref": "P1",
+   "from": "partner",
+   "kind": null,
+   "at": "",
+   "text": "Night Watch: sensors on every door and freezer, a phone call to whoever is on duty within one minute, and an hourly temperature record kept for 3 years. Delivered as managed services on AWS IoT Core, AWS IoT Greengrass, Amazon SNS and Amazon Timestream. AWS use case: IOT."
+  },
+  {
+   "ref": "P2",
+   "from": "partner",
+   "kind": null,
+   "at": "",
+   "text": "Usual AWS spend: $1,400 a month for each cold store."
+  },
+  {
+   "ref": "P3",
+   "from": "partner",
+   "kind": null,
+   "at": "",
+   "text": "What we ask of AWS: Co-Sell - Architectural Validation. Priya Shah, Solutions lead, owns the next step."
+  }
+ ],
+ "weighed": {
+  "kind": "write",
+  "rows": [
+   {
+    "field": "Title",
+    "value": "Tidewater Cold Storage freezer-door IoT monitoring",
+    "from": "Converted from Lead",
+    "refs": [
+     "L1"
+    ],
+    "unsaid": [],
+    "note": ""
+   },
+   {
+    "field": "Why the customer needs it",
+    "value": "Tidewater Cold Storage loses product when freezer doors are left open and no one is told until morning. Today someone checks the temperature log the next day. This year that cost them 2 loads of shrimp at about $38,000 a load, roughly $76,000 a year, across about 1 cold store. Why now: they want it working before their busiest shrimp season, so it has to be running by 02/26/2027; work starts by 01/29/2027. Decision makers: Dana Whitlock, VP Operations, and Luis Ortega, CFO, must agree. Contracting: on their AWS bill through AWS Marketplace; they are already on AWS. First site: Norfolk, VA 23510, United States. AWS services the customer will adopt: AWS IoT Core, AWS IoT Greengrass, Amazon SNS, Amazon Timestream.",
+    "from": "Freezer doors left open cost us two loads of shrimp this year and nobody was told until morning.",
+    "refs": [
+     "L1",
+     "C1",
+     "C2",
+     "C3",
+     "C4",
+     "C5",
+     "C7",
+     "P1"
+    ],
+    "unsaid": [],
+    "note": ""
+   },
+   {
+    "field": "People at the customer",
+    "value": "Dana Whitlock, VP Operations, dana.whitlock@example.com; Luis Ortega, CFO",
+    "from": "",
+    "refs": [
+     "L1",
+     "C4"
+    ],
+    "unsaid": [],
+    "note": ""
+   },
+   {
+    "field": "Close date",
+    "value": "January 29, 2027",
+    "from": "March 25, 2027",
+    "refs": [
+     "C3"
+    ],
+    "unsaid": [],
+    "note": ""
+   },
+   {
+    "field": "AWS spend",
+    "value": "$1,400 a month",
+    "from": "",
+    "refs": [
+     "P2"
+    ],
+    "unsaid": [],
+    "note": ""
+   },
+   {
+    "field": "Next step",
+    "value": "01/06/27: Call with Priya Shah to walk through the Night Watch design. Owner: Priya Shah. Customer: Dana Whitlock, VP Operations.",
+    "from": "",
+    "refs": [
+     "L1",
+     "C8",
+     "P1"
+    ],
+    "unsaid": [],
+    "note": ""
+   },
+   {
+    "field": "Where",
+    "value": "Norfolk, Virginia, 23510, United States",
+    "from": "United States",
+    "refs": [
+     "C7"
+    ],
+    "unsaid": [
+     "Virginia"
+    ],
+    "note": ""
+   },
+   {
+    "field": "Our solution",
+    "value": "Night Watch is our managed service: sensors on every door and freezer, a phone call to whoever is on duty within one minute, and an hourly temperature record kept for 3 years, delivered on AWS IoT Core, AWS IoT Greengrass, Amazon SNS and Amazon Timestream.",
+    "from": "",
+    "refs": [
+     "P1"
+    ],
+    "unsaid": [],
+    "note": ""
+   },
+   {
+    "field": "AWS services",
+    "value": "AWSIoTCore, AWSIoTGreengrass, AmazonSNS, AmazonTimestream",
+    "from": "",
+    "refs": [
+     "P1"
+    ],
+    "unsaid": [],
+    "note": ""
+   },
+   {
+    "field": "Use case",
+    "value": "IOT",
+    "from": "",
+    "refs": [
+     "L1"
+    ],
+    "unsaid": [],
+    "note": ""
+   },
+   {
+    "field": "How it is delivered",
+    "value": "Managed Services",
+    "from": "",
+    "refs": [
+     "P1"
+    ],
+    "unsaid": [],
+    "note": ""
+   },
+   {
+    "field": "Help we ask of AWS",
+    "value": "Co-Sell - Architectural Validation",
+    "from": "",
+    "refs": [
+     "P3"
+    ],
+    "unsaid": [],
+    "note": ""
+   },
+   {
+    "field": "Our owner",
+    "value": "Priya Shah, partner-njw2nvy3dyw26@example.com",
+    "from": "Founden Team, partner-njw2nvy3dyw26@example.com",
+    "refs": [
+     "C8"
+    ],
+    "unsaid": [
+     "partner-njw2nvy3dyw26@example.com"
+    ],
+    "note": ""
+   }
+  ]
+ }
+}

@@ -1,0 +1,55 @@
+{
+  "name": "Northpier Systems",
+  "site": "northpier.example.com",
+  "person": { "firstName": "Priya", "lastName": "Shah", "title": "Solutions lead", "email": "priya.shah@example.com" },
+  "facts": [
+    "Night Watch puts small sensors on doors, freezers, water pipes and heating. When something is wrong it calls whoever is on duty within one minute, and goes on down the list until somebody answers.",
+    "The box on site keeps watching when the internet is down. It then calls over the mobile network.",
+    "It keeps a record of every temperature, every hour, for 3 years. You can hand it to an insurer or an inspector as it is.",
+    "The sensors run on batteries that last about 5 years. We replace them.",
+    "You can stop with one month's notice, and the sensors stay yours."
+  ],
+  "offers": [
+    {
+      "id": "warehouse",
+      "name": "Night Watch for a warehouse",
+      "fits": "a cold store, a warehouse or a factory hall",
+      "setup": 9500,
+      "monthly": 2300,
+      "awsMonthly": 1400,
+      "steps": [
+        { "weeks": 1, "what": "We walk the building with you and mark every door and freezer" },
+        { "weeks": 2, "what": "The sensors go in while you keep working" },
+        { "weeks": 1, "what": "Test nights: we open doors, your phones ring" }
+      ],
+      "solution": "Night Watch: sensors on every door and freezer, a phone call to whoever is on duty within one minute, and an hourly temperature record kept for 3 years."
+    },
+    {
+      "id": "small-building",
+      "name": "Night Watch for a smaller building",
+      "fits": "a hotel, a greenhouse, a shop, a clinic or a kitchen, one or many of them",
+      "setup": 1900,
+      "monthly": 240,
+      "awsMonthly": 90,
+      "steps": [
+        { "weeks": 1, "what": "We agree with you what has to be watched, and who gets called" },
+        { "weeks": 2, "what": "The sensors go in, building by building" },
+        { "weeks": 1, "what": "Test nights: we set off alarms, your phones ring" }
+      ],
+      "solution": "Night Watch: sensors on heating, water pipes and doors, a phone call to whoever is on duty within one minute, and an hourly temperature record kept for 3 years."
+    }
+  ],
+  "aws": {
+    "services": "AWS IoT Core, AWS IoT Greengrass, Amazon SNS and Timestream for InfluxDB",
+    "products": ["AWSIoTCore", "AWSIoTGreengrass", "AmazonSimpleNotificationServiceSNSA2P", "TimestreamforInfluxDB"],
+    "useCase": "IOT",
+    "delivery": "Managed Services",
+    "need": "Co-Sell - Architectural Validation"
+  },
+  "pictures": [
+    { "file": "cold.jpg", "shows": "a cold store at night, a freezer door left open with mist rolling out", "look": "ice" },
+    { "file": "glass.jpg", "shows": "a greenhouse full of orchids before a frosty dawn", "look": "leaf" },
+    { "file": "hotel.jpg", "shows": "copper hot water pipes, gauges and a clipboard in a hotel's plant room", "look": "clay" },
+    { "file": "machines.jpg", "shows": "a factory hall at night with quiet machines and one amber light", "look": "steel" }
+  ]
+}

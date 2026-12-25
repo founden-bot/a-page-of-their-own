@@ -1,0 +1,376 @@
+{
+ "approval": {
+  "toolUseId": "tooluse_1Zb1iLp2B3XYsB6zrzLlXU",
+  "tool": "update_opportunity_enhanced",
+  "payload": {
+   "Identifier": "O16607861",
+   "Customer": {
+    "Account": {
+     "CompanyName": "Pinecrest Orchids",
+     "Address": {
+      "City": "Apopka",
+      "StateOrRegion": "Florida",
+      "PostalCode": "32703",
+      "CountryCode": "US"
+     }
+    },
+    "Contacts": [
+     {
+      "FirstName": "Marcus",
+      "LastName": "Bell",
+      "BusinessTitle": "Owner",
+      "Email": "marcus.bell@example.com"
+     },
+     {
+      "FirstName": "June",
+      "LastName": "Bell",
+      "BusinessTitle": "Bookkeeper"
+     }
+    ]
+   },
+   "LifeCycle": {
+    "TargetCloseDate": "2027-02-12",
+    "NextSteps": "01/06/27: Call to answer whether Night Watch connects to their Priva climate computer. Owner: Priya Shah. Customer: Marcus Bell, Owner."
+   },
+   "Marketing": {
+    "Source": "Marketing Activity",
+    "CampaignName": "Growers' day at the AWS booth"
+   },
+   "PrimaryNeedsFromAws": [
+    "Co-Sell - Architectural Validation"
+   ],
+   "Project": {
+    "Title": "Pinecrest Orchids greenhouse freeze alerting",
+    "CustomerBusinessProblem": "Pinecrest Orchids grows orchids in greenhouses in Apopka, Florida. One January night with heating failure cost them 9,000 orchids worth $14 each, about $126,000 a year, in a single greenhouse. Today they only find out when \"whoever comes in first sees it\". Why now: they want it watching during this winter's cold nights, and it must be working by March 12, 2027, so the contract has to be signed by February 12, 2027. Budget authority: Marcus Bell, Owner. Additional approver: June Bell, Bookkeeper. Contracting: through AWS Marketplace, billed on their existing AWS account. Open question from the customer: whether the system can connect to their existing Priva climate computer; Priya Shah will answer. Expected AWS monthly revenue: about $90 per greenhouse, starting with one greenhouse.",
+    "CustomerUseCase": "IOT",
+    "DeliveryModels": [
+     "Managed Services"
+    ],
+    "OtherSolutionDescription": "Night Watch is a managed-services offering with sensors on heating, water pipes and doors, a phone call to on-duty staff within one minute, and an hourly temperature record kept for three years, delivered on AWS IoT Core, AWS IoT Greengrass, Amazon SNS and Amazon Timestream.",
+    "ExpectedCustomerSpend": [
+     {
+      "Amount": "90",
+      "CurrencyCode": "USD",
+      "Frequency": "Monthly",
+      "TargetCompany": "AWS"
+     }
+    ]
+   },
+   "RelatedEntityIdentifiers": {
+    "AwsProducts": [
+     "AWSIoTCore",
+     "AWSIoTGreengrass",
+     "AmazonSNS",
+     "AmazonTimestream"
+    ]
+   }
+  }
+ },
+ "record": {
+  "Arn": "arn:aws:partnercentral:us-east-1:111122223333:catalog/Sandbox/opportunity/O16607861",
+  "Catalog": "Sandbox",
+  "CreatedDate": "2026-12-25T09:36:20Z",
+  "Customer": {
+   "Account": {
+    "Address": {
+     "CountryCode": "US"
+    },
+    "CompanyName": "Pinecrest Orchids",
+    "Industry": "Agriculture",
+    "WebsiteUrl": "https://pinecrest-orchids-4d108ef8.example.com"
+   },
+   "Contacts": []
+  },
+  "Id": "O16607861",
+  "LastModifiedDate": "2026-12-25T09:36:20.020Z",
+  "LifeCycle": {
+   "ReviewStatus": "Pending Submission",
+   "Stage": "Prospect",
+   "TargetCloseDate": "2027-03-25"
+  },
+  "Marketing": {
+   "Source": "None"
+  },
+  "NationalSecurity": "No",
+  "OpportunityTeam": [
+   {
+    "BusinessTitle": "OpportunityOwner",
+    "Email": "partner-njw2nvy3dyw26@example.com",
+    "FirstName": "Founden",
+    "LastName": "Team"
+   }
+  ],
+  "OpportunityType": "Net New Business",
+  "Project": {
+   "CustomerBusinessProblem": "The heating went out on a January night and we lost nine thousand orchids. I found them when I came in for coffee.",
+   "ExpectedCustomerSpend": [],
+   "Title": "Converted from Lead"
+  },
+  "RelatedEntityIdentifiers": {
+   "AwsMarketplaceOfferSets": [],
+   "AwsMarketplaceOffers": [],
+   "AwsMarketplaceProducts": [],
+   "AwsMarketplaceSolutions": [],
+   "AwsProducts": [],
+   "Solutions": []
+  }
+ },
+ "facts": [
+  {
+   "ref": "L1",
+   "from": "AWS",
+   "kind": null,
+   "at": "2026-12-17",
+   "text": "Marcus Bell, Owner at Pinecrest Orchids, marcus.bell@example.com. Talked to us at the booth at \"Growers' day at the AWS booth\" on December 17, 2026: \"The heating went out on a January night and we lost nine thousand orchids. I found them when I came in for coffee.\""
+  },
+  {
+   "ref": "L2",
+   "from": "AWS",
+   "kind": null,
+   "at": "2026-12-17",
+   "text": "Pinecrest Orchids is in United States. Industry: Agriculture. On AWS: not started."
+  },
+  {
+   "ref": "C1",
+   "from": "customer",
+   "kind": "cost",
+   "at": "2026-12-25T09:35:22.587Z",
+   "text": "What it costs them now, in their words: \"One January night cost us 9,000 orchids, worth $14 each.\" That is $126,000 a year. It is about 1 greenhouse."
+  },
+  {
+   "ref": "C2",
+   "from": "customer",
+   "kind": "today",
+   "at": "2026-12-25T09:35:23.587Z",
+   "text": "How they find out today: \"Whoever comes in first sees it\"."
+  },
+  {
+   "ref": "C3",
+   "from": "customer",
+   "kind": "why",
+   "at": "2026-12-25T09:35:24.587Z",
+   "text": "Why now: \"We want it watching during this winter's cold nights\". It has to be working by March 12, 2027. For that the work starts by February 12, 2027, so February 12, 2027 is the target close date, the last day to sign."
+  },
+  {
+   "ref": "C4",
+   "from": "customer",
+   "kind": "who",
+   "at": "2026-12-25T09:35:25.587Z",
+   "text": "Who else has to agree: June Bell, Bookkeeper."
+  },
+  {
+   "ref": "C5",
+   "from": "customer",
+   "kind": "buy",
+   "at": "2026-12-25T09:35:26.587Z",
+   "text": "How they want to buy it: \"On our AWS bill, through AWS Marketplace\". Is Pinecrest Orchids on AWS already? \"Yes\"."
+  },
+  {
+   "ref": "C6",
+   "from": "customer",
+   "kind": "asked",
+   "at": "2026-12-25T09:35:27.587Z",
+   "text": "Asked: \"Can you connect to our old Priva climate computer?\" Not answered yet, Priya Shah will."
+  },
+  {
+   "ref": "C7",
+   "from": "customer",
+   "kind": "where",
+   "at": "2026-12-25T09:35:28.587Z",
+   "text": "The first building to look at is in Apopka, FL 32703, United States."
+  },
+  {
+   "ref": "C8",
+   "from": "customer",
+   "kind": "call",
+   "at": "2026-12-25T09:35:29.587Z",
+   "text": "Marcus Bell picked a call with Priya Shah: January 6, 2027 at 10:00."
+  },
+  {
+   "ref": "P1",
+   "from": "partner",
+   "kind": null,
+   "at": "",
+   "text": "Night Watch: sensors on heating, water pipes and doors, a phone call to whoever is on duty within one minute, and an hourly temperature record kept for 3 years. Delivered as managed services on AWS IoT Core, AWS IoT Greengrass, Amazon SNS and Amazon Timestream. AWS use case: IOT."
+  },
+  {
+   "ref": "P2",
+   "from": "partner",
+   "kind": null,
+   "at": "",
+   "text": "Usual AWS spend: $90 a month for each greenhouse."
+  },
+  {
+   "ref": "P3",
+   "from": "partner",
+   "kind": null,
+   "at": "",
+   "text": "What we ask of AWS: Co-Sell - Architectural Validation. Priya Shah, Solutions lead, owns the next step."
+  }
+ ],
+ "weighed": {
+  "kind": "write",
+  "rows": [
+   {
+    "field": "Title",
+    "value": "Pinecrest Orchids greenhouse freeze alerting",
+    "from": "Converted from Lead",
+    "refs": [
+     "L1"
+    ],
+    "unsaid": [],
+    "note": ""
+   },
+   {
+    "field": "Why the customer needs it",
+    "value": "Pinecrest Orchids grows orchids in greenhouses in Apopka, Florida. One January night with heating failure cost them 9,000 orchids worth $14 each, about $126,000 a year, in a single greenhouse. Today they only find out when \"whoever comes in first sees it\". Why now: they want it watching during this winter's cold nights, and it must be working by March 12, 2027, so the contract has to be signed by February 12, 2027. Budget authority: Marcus Bell, Owner. Additional approver: June Bell, Bookkeeper. Contracting: through AWS Marketplace, billed on their existing AWS account. Open question from the customer: whether the system can connect to their existing Priva climate computer; Priya Shah will answer. Expected AWS monthly revenue: about $90 per greenhouse, starting with one greenhouse.",
+    "from": "The heating went out on a January night and we lost nine thousand orchids. I found them when I came in for coffee.",
+    "refs": [
+     "L1",
+     "C1",
+     "C2",
+     "C3",
+     "C4",
+     "C5",
+     "C6",
+     "C7",
+     "P2"
+    ],
+    "unsaid": [
+     "Florida",
+     "Open question from the customer: whether the system can connect to their existing Priva climate computer;",
+     "Expected"
+    ],
+    "note": ""
+   },
+   {
+    "field": "People at the customer",
+    "value": "Marcus Bell, Owner, marcus.bell@example.com; June Bell, Bookkeeper",
+    "from": "",
+    "refs": [
+     "L1",
+     "C4"
+    ],
+    "unsaid": [],
+    "note": ""
+   },
+   {
+    "field": "Close date",
+    "value": "February 12, 2027",
+    "from": "March 25, 2027",
+    "refs": [
+     "C3"
+    ],
+    "unsaid": [],
+    "note": ""
+   },
+   {
+    "field": "AWS spend",
+    "value": "$90 a month",
+    "from": "",
+    "refs": [
+     "P2"
+    ],
+    "unsaid": [],
+    "note": ""
+   },
+   {
+    "field": "Next step",
+    "value": "01/06/27: Call to answer whether Night Watch connects to their Priva climate computer. Owner: Priya Shah. Customer: Marcus Bell, Owner.",
+    "from": "",
+    "refs": [
+     "L1",
+     "C6",
+     "C8",
+     "P1"
+    ],
+    "unsaid": [],
+    "note": ""
+   },
+   {
+    "field": "Where",
+    "value": "Apopka, Florida, 32703, United States",
+    "from": "United States",
+    "refs": [
+     "C7"
+    ],
+    "unsaid": [
+     "Florida"
+    ],
+    "note": ""
+   },
+   {
+    "field": "Our solution",
+    "value": "Night Watch is a managed-services offering with sensors on heating, water pipes and doors, a phone call to on-duty staff within one minute, and an hourly temperature record kept for three years, delivered on AWS IoT Core, AWS IoT Greengrass, Amazon SNS and Amazon Timestream.",
+    "from": "",
+    "refs": [
+     "P1"
+    ],
+    "unsaid": [],
+    "note": ""
+   },
+   {
+    "field": "AWS services",
+    "value": "AWSIoTCore, AWSIoTGreengrass, AmazonSNS, AmazonTimestream",
+    "from": "",
+    "refs": [
+     "P1"
+    ],
+    "unsaid": [],
+    "note": ""
+   },
+   {
+    "field": "Use case",
+    "value": "IOT",
+    "from": "",
+    "refs": [
+     "P1"
+    ],
+    "unsaid": [],
+    "note": ""
+   },
+   {
+    "field": "How it is delivered",
+    "value": "Managed Services",
+    "from": "",
+    "refs": [
+     "P1"
+    ],
+    "unsaid": [],
+    "note": ""
+   },
+   {
+    "field": "Help we ask of AWS",
+    "value": "Co-Sell - Architectural Validation",
+    "from": "",
+    "refs": [
+     "P3"
+    ],
+    "unsaid": [],
+    "note": ""
+   },
+   {
+    "field": "Source",
+    "value": "Marketing Activity",
+    "from": "None",
+    "refs": [
+     "C5"
+    ],
+    "unsaid": [
+     "Activity"
+    ],
+    "note": ""
+   },
+   {
+    "field": "Campaign Name",
+    "value": "Growers' day at the AWS booth",
+    "from": "",
+    "refs": [
+     "L1"
+    ],
+    "unsaid": [],
+    "note": ""
+   }
+  ]
+ }
+}

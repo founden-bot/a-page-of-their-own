@@ -1,0 +1,28 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "a-page-of-their-own",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/for/*", "/case/*", "/live/*", "/api/*", "/hooks/*"] },
+  "durable_objects": {
+    "bindings": [
+      { "name": "DESKS", "class_name": "PartnerDesk" },
+      { "name": "REGISTER", "class_name": "Register" }
+    ]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["PartnerDesk", "Register"] }],
+  "observability": { "enabled": true },
+  "vars": {
+    // Which Partner Central catalog every read and write goes to. "AWS" is the real pipeline.
+    "CATALOG": "Sandbox",
+    // "yes": each visitor gets a desk with made-up leads of their own, and AWS's answer is played with the sandbox's own means.
+    "PRACTICE": "yes",
+    // Which model the gateway behind BRAIN_URL asks.
+    "BRAIN_MODEL": "anthropic/claude-sonnet-5.6",
+    // How much of the practice desk may be used in a day, over all visitors together.
+    "DESKS_A_DAY": "80",
+    "DESKS_A_DAY_PER_VISITOR": "10",
+    "PAGES_A_DAY": "40",
+    "ANSWERS_A_DAY": "200"
+  }
+}

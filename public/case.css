@@ -1,0 +1,15 @@
+.strip { height: 230px; background: var(--deep) center 60%/cover; }
+.wrap { max-width: 700px; margin: -96px auto 0; padding: 0 18px 80px; }
+.wrap .case { padding: clamp(24px, 5vw, 46px); }
+.wrap .case h2 { font-size: clamp(1.7rem, 4.6vw, 2.35rem); }
+.wrap .case .value { font-size: 1.14rem; }
+.wrap .asked { margin-top: 6px; }
+.wrap .asked p { color: var(--soft); }
+.wrap .asked .q { color: var(--ink); font-weight: 600; margin-top: 10px; }
+.reply { margin-top: 22px; padding: clamp(22px, 5vw, 34px) clamp(24px, 5vw, 46px); border-radius: var(--round); background: var(--tint); }
+.reply h3 { font-size: 1.3rem; }
+.reply .do { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+.reply form { display: flex; flex: 1 1 280px; gap: 8px; }
+.reply input { flex: 1; min-width: 0; padding: .55em 1.1em; border: 0; border-radius: 999px; background: #fff; }
+.reply .button.quiet { background: #fff; box-shadow: none; }
+.note { margin-top: 20px; color: var(--soft); font-size: .92rem; }

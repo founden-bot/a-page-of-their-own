@@ -1,0 +1,364 @@
+{
+ "Tidewater Cold Storage": {
+  "play": "The partner asked for a specific structure (likely needs, AWS services that fit, what AWS needs for co-sell, and a Questions-to-ask section with five numbered items). I'll ground the brief in the lead data and the partner's stated solution (Night Watch on AWS IoT Core, IoT Greengrass, SNS, Timestream for InfluxDB), and keep the structure the partner asked for.\n\n# Sales Play: Tidewater Cold Storage, Dana Whitlock\n\n## 1. Lead Overview\n- Contact: Dana Whitlock, VP Operations, dana.whitlock@example.com\n- Company: Tidewater Cold Storage, United States, Transportation and Logistics\n- AWS maturity: Evaluating\n- Source: Asked a question at the \"Keeping food safe with IoT\" webinar on 2026-12-22\n- Business problem in their words: \"Freezer doors left open cost us two loads of shrimp this year and nobody was told until morning.\"\n- Qualification: Unqualified; this is a first conversation to discover and qualify.\n\n## 2. Customer Intelligence\nTidewater Cold Storage is a temperature-controlled storage provider based in Bridgeton, New Jersey, serving the seafood and agricultural sectors with distribution across the Mid-Atlantic and Northeast. The facility holds 7,000 pallet positions and 12,000 tons of capacity, with an expansion in 2026 taking it to 27,000 pallet positions and 188,000 square feet. The company is certified to SQF (GFSI) food-safety standards and operates 24/7. The expansion and the certification regime both raise the cost of a missed freezer-door alert: more doors to monitor, stricter auditability, and no tolerance for a loss discovered only in the morning.\n\n## 3. What They Likely Need\nDana's story is a detection-and-escalation problem, not a storage problem: a freezer door was open for hours and no one on duty was told. The likely needs:\n- Door-state and freezer-temperature sensing across the current facility and the 2026 expansion.\n- Sub-minute alerting to the person on duty, with escalation down an on-call list until someone acknowledges.\n- An auditable record of events and acknowledgements to support their SQF food-safety obligations.\n- Extensibility to adjacent risks they already own, water pipes and heating, so one system covers the facility.\n\nThis maps directly to Night Watch: door, freezer, water-pipe and heating sensors with a one-minute call-out that walks the on-call list until someone answers.\n\n## 4. AWS Services That Fit\nFrom Night Watch's managed-services stack, each component maps to Tidewater's need:\n- AWS IoT Core, ingest door and freezer sensor telemetry from the facility.\n- AWS IoT Greengrass, run detection logic at the edge so a door-open event is caught even if site connectivity drops.\n- Amazon SNS, fan out the first alert and walk the on-call escalation list within one minute.\n- Timestream for InfluxDB, retain time-series sensor and event history for SQF audit trails and post-incident review.\n\nPosition these as how Night Watch is delivered, not as something Tidewater has to adopt themselves.\n\n## 5. What AWS Needs Before This Can Become a Co-Sell Opportunity\nA referral becomes a co-sell opportunity in Partner Central once it carries, at minimum: the customer's company name, website, country, and industry; a target close date; a clear Customer Business Problem written about Tidewater (not about Night Watch); a project title and use case; your solution (Night Watch) attached; an expected customer spend on AWS with a frequency; a delivery model; and your Primary Need from AWS stated as a specific co-sell action rather than \"deal support\" alone. Today you have the company, country, industry, contact, and the business problem in Dana's own words. The first call should return with: a target close date, the scope of the deployment (current facility plus the 2026 expansion?), an expected monthly AWS spend estimate, and what you want AWS to do (for example, a technical validation of the IoT architecture, or an introduction to an AWS IoT specialist).\n\nReference: https://docs.aws.amazon.com/partner-central/latest/sales-guide/co-sell-engagement.html#cosell-best-practices\n\n## Questions to ask\n1. What did the two lost loads of shrimp cost you, and what would another one cost during the expansion?\n2. Why solve this now, and by when do you need alerting live, before or after the 2026 expansion goes online?\n3. Who signs off on an operations and food-safety system like this, you alone, or with finance, IT, or your SQF auditor?\n4. What do you use today to catch a freezer door left open, and how did the two losses slip past it?\n5. How do you prefer to buy, a managed-services contract direct with Northpier, or through AWS Marketplace?\n\nSources:\n- https://www.shorelinefreezers.com/about\n- Partner Central lead and enrichment data",
+  "page": {
+   "headline": "Freezer doors left open cost us two loads of shrimp this year and nobody was told until morning",
+   "opening": "Dana, AWS passed your question on to us at Northpier Systems, and we made this page for it. By the end you will have a one-page case to hand to your boss.",
+   "cost": {
+    "sentence": "This year it cost us {loads} loads of shrimp at {each} a load.",
+    "blanks": [
+     {
+      "key": "loads",
+      "kind": "count",
+      "known": 2,
+      "label": "loads lost"
+     },
+     {
+      "key": "each",
+      "kind": "money",
+      "known": null,
+      "label": "cost per load"
+     }
+    ],
+    "every": "year",
+    "what": "spoiled shrimp"
+   },
+   "building": {
+    "one": "cold store",
+    "many": "cold stores",
+    "known": null
+   },
+   "today": {
+    "question": "How do you find out today that a door is open?",
+    "choices": [
+     "Someone walks past and sees it",
+     "We catch it on temperature rounds",
+     "An alarm sounds, but only on site",
+     "The morning shift finds it"
+    ]
+   },
+   "again": {
+    "event": "A freezer door is left open",
+    "today": [
+     {
+      "when": "That night",
+      "what": "A freezer door is left open."
+     },
+     {
+      "when": "Overnight",
+      "what": "Nobody is told."
+     },
+     {
+      "when": "Morning",
+      "what": "Your people find out."
+     }
+    ],
+    "withUs": [
+     {
+      "when": "That night",
+      "what": "A sensor on the freezer door picks up the problem."
+     },
+     {
+      "when": "Within a minute",
+      "what": "Night Watch calls whoever is on duty."
+     },
+     {
+      "when": "No answer",
+      "what": "It goes on down your list until somebody answers."
+     }
+    ]
+   },
+   "why": {
+    "question": "Why would you want this solved by a certain day?",
+    "choices": [
+     "Before our next busy shrimp season",
+     "Before our next food safety audit",
+     "Before our insurance comes up for renewal",
+     "Before we lose another load"
+    ]
+   },
+   "who": {
+    "question": "Who else has to agree?",
+    "roles": [
+     "Finance",
+     "Food safety or quality lead",
+     "Warehouse manager"
+    ]
+   },
+   "asks": [
+    "What happens if the internet is down at night?",
+    "How long does it take to put in, and can we keep working?",
+    "Can we show the temperature records to an insurer or inspector?"
+   ],
+   "caseTitle": "Freezer doors: we need to know that night, not next morning",
+   "offer": "warehouse",
+   "picture": "cold.jpg",
+   "five": [
+    {
+     "question": "What did the two lost loads of shrimp cost you, and what would another one cost during the expansion?",
+     "part": "cost"
+    },
+    {
+     "question": "Why solve this now, and by when do you need alerting live, before or after the 2026 expansion goes online?",
+     "part": "why"
+    },
+    {
+     "question": "Who signs off on an operations and food-safety system like this, you alone, or with finance, IT, or your SQF auditor?",
+     "part": "who"
+    },
+    {
+     "question": "What do you use today to catch a freezer door left open, and how did the two losses slip past it?",
+     "part": "today"
+    }
+   ],
+   "subject": "Freezer doors left open and your two loads of shrimp",
+   "note": "AWS passed on what you said about freezer doors left open and nobody being told until morning. I made you a page where you can work out what it cost and put together a one-page case for your boss."
+  }
+ },
+ "Pinecrest Orchids": {
+  "play": "## 1. Lead Overview\n\nPinecrest Orchids is a small orchid nursery in the United States (Agriculture), not yet using AWS. Marcus Bell, the Owner, spoke with us at the Growers' day at the AWS booth on December 17, 2026. His stated problem: heating failed on a January night and roughly nine thousand orchids were lost before anyone noticed the next morning. The use case recorded on the lead is IoT. The lead is Unqualified, and no readiness tier or enrichment signals were returned for it. Your solutions catalog could not be read from Partner Central, so I cannot confirm which of your offerings is listed there.\n\n## 2. Customer Intelligence\n\nBased on web research on the company, Pine Crest Orchids is a local orchid nursery at 1100 Pen Park Ln, Charlottesville, VA, specializing in a variety of orchid species with a focus on quality and sustainability. They sell healthy orchid plants for homes and gardens, and operate Wednesday–Saturday, 10am–5pm (closed Tuesday). This is a small, hands-on operation serving the Charlottesville area, which explains why an overnight environmental failure went unnoticed until morning, there is likely no night staff or monitoring in place.\n\n## 3. Engagement Strategy\n\n**What they likely need.** An always-on environmental monitoring and escalation service for the greenhouse: temperature on the heating system as the priority sensor, plus doors, water pipes, and freezers; alerts that reach a person within a minute and keep escalating until someone acknowledges. Marcus's stated loss (nine thousand orchids on a single January night) is the business case, your Night Watch managed service is a direct fit for that problem.\n\n**AWS services that fit.** The Night Watch stack you described maps to AWS IoT Core (sensor ingest), AWS IoT Greengrass (local processing at the nursery so alerts still fire if the internet drops), Amazon SNS (phone/SMS escalation to the on-duty list), and Amazon Timestream (time-series history for heating, temperature and sensor readings).\n\n**Lead with:** Night Watch, positioned around the January loss, \"within one minute, down the on-duty list until someone answers.\" Since your Partner Central solutions catalog could not be read, confirm internally that Night Watch is the right listed solution to attach before any co-sell submission.\n\n**Recommended motion:** discovery call first. The lead is Unqualified with no enrichment signals and no AWS footprint, so run a short qualification conversation before proposing a demo or pilot. Keep cadence light: discovery call within 2 weeks, written recap and scoped pilot proposal within a week after that, then a demo once a pilot site and budget are agreed.\n\n**What AWS needs before this can become a co-sell opportunity.** To submit this as a co-sell opportunity to AWS, you will need: a customer company name, website, industry and country (you have all four); a Customer Business Problem written about Pinecrest's situation and expected outcome; a Target Close Date; expected customer AWS spend (monthly); a listed Partner Solution attached (Night Watch) and the AWS Products involved (IoT Core, IoT Greengrass, SNS, Timestream); and a specific Partner Primary Need from AWS (for example, architectural validation or a technical consultation), \"deal support\" alone is not enough. AWS also wants Next Steps with an owner, a dated action, and a named customer contact. See the co-sell best practices: https://docs.aws.amazon.com/partner-central/latest/sales-guide/co-sell-engagement.html#cosell-best-practices\n\n**Likely objections and grounded responses.**\n- \"It's a one-off, that was an unusually cold night.\" Response: anchor on the real loss (nine thousand plants) and ask what a repeat would cost, frame Night Watch as insurance priced against that downside, not against routine weather.\n- \"I already check the greenhouse myself.\" Response: acknowledge Marcus's hands-on role and point to the gap the incident exposed, the failure happened overnight and was found at coffee the next morning; Night Watch covers exactly the hours he is not on site.\n\n### Questions to ask\n\n1. What did the January loss cost you, and what would a repeat cost?\n2. Why are you looking into this now, and by when do you want it in place before next winter?\n3. Besides you, who else signs off on a purchase like this?\n4. What do you use today to watch the heating and the greenhouse overnight, if anything?\n5. How do you prefer to buy, a monthly managed service, an annual contract, or through AWS Marketplace?\n\n**Sources:** https://www.mapquest.com/us/virginia/pine-crest-orchids-410606338 ; Partner Central lead and enrichment data.",
+  "page": {
+   "headline": "The heating went out on a January night and we lost nine thousand orchids.",
+   "opening": "Marcus, AWS passed your question to us at Northpier Systems, and we made this page for it. By the end you will have a one-page case with your own numbers, ready for anyone who has to agree.",
+   "cost": {
+    "sentence": "One January night cost us {plants} orchids, worth {each} each.",
+    "blanks": [
+     {
+      "key": "plants",
+      "kind": "count",
+      "known": 9000,
+      "label": "orchids lost"
+     },
+     {
+      "key": "each",
+      "kind": "money",
+      "known": null,
+      "label": "value of one"
+     }
+    ],
+    "every": "year",
+    "what": "lost orchids"
+   },
+   "building": {
+    "one": "greenhouse",
+    "many": "greenhouses",
+    "known": null
+   },
+   "today": {
+    "question": "How do you find out today if the heating stops?",
+    "choices": [
+     "Whoever comes in first sees it",
+     "An alarm sounds on site",
+     "An alarm service calls one person",
+     "Someone gets up and checks overnight"
+    ]
+   },
+   "again": {
+    "event": "The heating goes out at night",
+    "today": [
+     {
+      "when": "At night",
+      "what": "The heating stops on a January night."
+     },
+     {
+      "when": "Overnight",
+      "what": "The cold reaches the orchids before you know."
+     },
+     {
+      "when": "Morning",
+      "what": "You come in for coffee and find them."
+     }
+    ],
+    "withUs": [
+     {
+      "when": "At night",
+      "what": "A sensor on the heating picks up that something is wrong."
+     },
+     {
+      "when": "Within a minute",
+      "what": "Night Watch calls whoever is on duty."
+     },
+     {
+      "when": "No answer",
+      "what": "It goes on down your list until somebody answers."
+     }
+    ]
+   },
+   "why": {
+    "question": "Why would you want this in place by a certain day?",
+    "choices": [
+     "We want it watching during this winter's cold nights",
+     "We are bringing in new plants that need heat",
+     "Our insurer is asking how we watch the heating",
+     "We cannot take another loss like that one"
+    ]
+   },
+   "who": {
+    "question": "Besides you, who has to agree to this?",
+    "roles": [
+     "Co-owner or business partner",
+     "Whoever handles the books",
+     "Head grower"
+    ]
+   },
+   "asks": [
+    "What if the internet is down that night?",
+    "How soon could it be running?",
+    "Can we stop if it is not for us?"
+   ],
+   "caseTitle": "Knowing the same night when our heating goes out",
+   "offer": "small-building",
+   "picture": "glass.jpg",
+   "five": [
+    {
+     "question": "What did the January loss cost you, and what would a repeat cost?",
+     "part": "cost"
+    },
+    {
+     "question": "Why are you looking into this now, and by when do you want it in place before next winter?",
+     "part": "why"
+    },
+    {
+     "question": "Besides you, who else signs off on a purchase like this?",
+     "part": "who"
+    },
+    {
+     "question": "What do you use today to watch the heating and the greenhouse overnight, if anything?",
+     "part": "today"
+    },
+    {
+     "question": "How do you prefer to buy, a monthly managed service, an annual contract, or through AWS Marketplace?",
+     "part": "buy"
+    }
+   ],
+   "subject": "Your heating, your orchids and the next cold night",
+   "note": "AWS passed on what you told them about the night the heating went out. We made you a page where you can put your own numbers to it and come away with a one-page case."
+  }
+ },
+ "Larkspur Hotels": {
+  "play": "The user asked for a specific custom structure (needs, AWS services that fit, what AWS needs before co-sell, and five specific questions). I should follow the user's structure while honoring the grounding rules. The partner_solutions catalog returned an access error, but the user has provided their solution context directly in the message (Night Watch by Northpier Systems). I can use that since the user provided it.\n\nLet me build the response following user's structure but honoring grounding.\n\n# Sales Play: Larkspur Hotels, First Conversation\n\n**Contact:** Elena Ruiz, Director of Facilities, elena.ruiz@example.com\n**Company:** Larkspur Hotels & Restaurants (Hospitality, US, SMB, 26–100 employees, using a few AWS services)\n**Trigger:** Downloaded \"Guide: sensors for old buildings\" on 2026-12-18\n**Stated problem:** In eleven hotels, a staff member walks around daily with a clipboard to record hot water temperatures for the health inspector.\n\n## 1. What Elena likely needs\n\nA way to stop the daily manual temperature rounds across eleven properties and replace them with continuous, auditable readings that satisfy the health inspector, plus a reliable alert when a reading drifts out of range so a duty manager can act before it becomes a compliance or guest issue. Night Watch fits this directly: sensors on water pipes and heating, one-minute alerts that escalate down an on-call list, delivered as a managed service.\n\n## 2. AWS services that fit\n\nBased on the Night Watch architecture you shared:\n- **AWS IoT Core**, ingest readings from sensors across the eleven properties.\n- **AWS IoT Greengrass**, run logic at each hotel so alerts still fire if the site loses connectivity.\n- **Amazon SNS**, deliver the one-minute call-down to the on-duty person.\n- **Amazon Timestream for InfluxDB**, store the temperature history the health inspector needs to see.\n\n## 3. What AWS needs before this can become a co-sell opportunity\n\nBased on the lead record and enrichment, the following gaps need to close before this qualifies for co-sell submission:\n- **Qualification status is Unqualified**, this is still a lead; it needs to be qualified into an opportunity.\n- **Customer business problem**, capture Elena's problem in her words, including the eleven-hotel scope and the health-inspector driver.\n- **Expected customer spend on AWS**, a monthly AWS estimate for the managed service across the eleven properties.\n- **Target close date**, when Elena wants this live.\n- **Primary need from AWS**, a specific ask (for example, technical validation of the Greengrass-at-the-edge design, or pricing assistance), not \"deal support\" alone.\n- **Decision maker and approver confirmed**, Elena's role is Facilities; procurement and IT sign-off are not yet established.\n- **Solution attached**, Night Watch registered as the partner solution on the opportunity.\n\nOne note on fit signal: the enrichment returned a Medium solution-need score in the DevOps/Observability category rather than IoT. That is not a blocker, but expect to establish the IoT facilities-monitoring framing explicitly when you qualify.\n\n## Questions to ask\n\n1. What does the current clipboard process cost you across the eleven hotels, hours per week, missed readings, or any inspection findings in the last year?\n2. Why are you looking at this now, and by when do you need it live across the eleven properties?\n3. Besides you, who signs off on this, IT, procurement, a VP of Operations, or ownership?\n4. What are you using today for temperature logs, on-call alerting, and anything else on doors, freezers, or heating?\n5. How do you prefer to buy, direct from us, through AWS Marketplace, or through an existing reseller or GPO?\n\n**Recommended channel:** Call, with best windows Monday 18:00–19:00 UTC. Share your time zone, and I'll show these times in your local time.\n\nSources: https://www.larkspurhotels.com/, https://www.larkspurhotels.com/accessibility",
+  "page": {
+   "headline": "somebody walks round every day with a clipboard to write down the hot water temperatures",
+   "opening": "Elena, Northpier Systems got your question from AWS, and we made this page for you. At the end you will have a yearly cost for the clipboard round and a one-page case to hand on at Larkspur Hotels.",
+   "cost": {
+    "sentence": "Every day, in our {hotels} hotels, writing down hot water temperatures takes {minutes} minutes in each one, at {rate} an hour.",
+    "blanks": [
+     {
+      "key": "hotels",
+      "kind": "count",
+      "known": 11,
+      "label": "hotels"
+     },
+     {
+      "key": "minutes",
+      "kind": "minutes",
+      "known": null,
+      "label": "minutes per hotel"
+     },
+     {
+      "key": "rate",
+      "kind": "money",
+      "known": null,
+      "label": "hourly cost"
+     }
+    ],
+    "every": "day",
+    "what": "the daily clipboard round"
+   },
+   "building": {
+    "one": "hotel",
+    "many": "hotels",
+    "known": 11
+   },
+   "today": {
+    "question": "How do you find out today when the hot water temperature is wrong?",
+    "choices": [
+     "Somebody sees it on the daily round",
+     "A guest complains about the water",
+     "The health inspector points it out",
+     "A building system raises an alarm"
+    ]
+   },
+   "again": {
+    "event": "Hot water temperature goes wrong",
+    "today": [
+     {
+      "when": "Between rounds",
+      "what": "The temperature goes wrong and nobody has written it down"
+     },
+     {
+      "when": "Next round",
+      "what": "Somebody reads it and writes it on the clipboard"
+     },
+     {
+      "when": "After that",
+      "what": "Somebody still has to be told and sent to look"
+     }
+    ],
+    "withUs": [
+     {
+      "when": "Right then",
+      "what": "A sensor on the water pipe picks it up"
+     },
+     {
+      "when": "Within one minute",
+      "what": "Night Watch calls whoever is on duty"
+     },
+     {
+      "when": "No answer",
+      "what": "It goes on down the list until somebody answers"
+     }
+    ]
+   },
+   "why": {
+    "question": "Why would you want this solved by a certain day?",
+    "choices": [
+     "We have a health inspection coming up",
+     "It has to fit into our next budget",
+     "Our people are needed for other work",
+     "We have found gaps in our temperature logs"
+    ]
+   },
+   "who": {
+    "question": "Who else has to agree before this goes ahead?",
+    "roles": [
+     "Finance",
+     "IT",
+     "Hotel general managers"
+    ]
+   },
+   "asks": [
+    "Can we hand the temperature record to the health inspector as it is?",
+    "What happens when a hotel's internet is down?",
+    "What does it cost to set up and run in each hotel?"
+   ],
+   "caseTitle": "Ending the daily clipboard round in our eleven hotels",
+   "offer": "small-building",
+   "picture": "hotel.jpg",
+   "five": [
+    {
+     "question": "What does the current clipboard process cost you across the eleven hotels, hours per week, missed readings, or any inspection findings in the last year?",
+     "part": "cost"
+    },
+    {
+     "question": "Why are you looking at this now, and by when do you need it live across the eleven properties?",
+     "part": "why"
+    },
+    {
+     "question": "Besides you, who signs off on this, IT, procurement, a VP of Operations, or ownership?",
+     "part": "who"
+    },
+    {
+     "question": "What are you using today for temperature logs, on-call alerting, and anything else on doors, freezers, or heating?",
+     "part": "today"
+    },
+    {
+     "question": "How do you prefer to buy, direct from us, through AWS Marketplace, or through an existing reseller or GPO?",
+     "part": "buy"
+    }
+   ],
+   "subject": "Your daily hot water temperature round in eleven hotels",
+   "note": "AWS passed on to us what you said about the daily clipboard round for hot water temperatures in your hotels. I made you a page where you can work out what the round costs and put together a one-page case for whoever else has to agree."
+  }
+ }
+}

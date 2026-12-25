@@ -1,0 +1,125 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >-
+  A Page of Their Own: what the desk may do in AWS Partner Central, and how AWS's news reaches it. Deploy in us-east-1,
+  in the account that is linked to Partner Central. The catalog is a condition on every permission, so a desk set up for
+  the Sandbox cannot touch a real lead or opportunity whatever it is told.
+
+Parameters:
+  Catalog:
+    Type: String
+    AllowedValues: [Sandbox, AWS]
+    Default: Sandbox
+  HookUrl:
+    Type: String
+    Description: The desk's address for AWS's events, such as https://a-page-of-their-own.example.workers.dev/hooks/aws
+  HookToken:
+    Type: String
+    NoEcho: true
+    Description: The same value as the desk's HOOK_TOKEN secret.
+
+Resources:
+  Desk:
+    Type: AWS::IAM::User
+    Properties:
+      UserName: !Sub "a-page-of-their-own-${Catalog}"
+      Tags:
+        - { Key: project, Value: a-page-of-their-own }
+        - { Key: owner, Value: founden }
+      Policies:
+        - PolicyName: leads-and-opportunities-in-one-catalog
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Sid: OneCatalogOnly
+                Effect: Allow
+                Action:
+                  - partnercentral:ListOpportunities
+                  - partnercentral:GetOpportunity
+                  - partnercentral:GetAwsOpportunitySummary
+                  - partnercentral:ListSolutions
+                  - partnercentral:CreateOpportunity
+                  - partnercentral:UpdateOpportunity
+                  - partnercentral:SubmitOpportunity
+                  - partnercentral:AssociateOpportunity
+                  - partnercentral:DisassociateOpportunity
+                  - partnercentral:StartEngagementFromOpportunityTask
+                  - partnercentral:CreateEngagement
+                  - partnercentral:GetEngagement
+                  - partnercentral:ListEngagements
+                  - partnercentral:ListEngagementMembers
+                  - partnercentral:ListEngagementResourceAssociations
+                  - partnercentral:SearchEngagements
+                  - partnercentral:CreateEngagementContext
+                  - partnercentral:UpdateEngagementContext
+                  - partnercentral:StartProspectingFromEngagementTask
+                  - partnercentral:GetProspectingFromEngagementTask
+                  - partnercentral:StartOpportunityFromEngagementTask
+                  - partnercentral:ListOpportunityFromEngagementTasks
+                  - partnercentral:CreateEngagementInvitation
+                  - partnercentral:GetEngagementInvitation
+                  - partnercentral:ListEngagementInvitations
+                  - partnercentral:CreateResourceSnapshotJob
+                  - partnercentral:StartResourceSnapshotJob
+                  - partnercentral:GetResourceSnapshotJob
+                  - partnercentral:CreateResourceSnapshot
+                  - partnercentral:GetResourceSnapshot
+                  - partnercentral:ListResourceSnapshots
+                Resource: "*"
+                Condition:
+                  StringEquals:
+                    partnercentral:Catalog: !Ref Catalog
+
+  Hook:
+    Type: AWS::Events::Connection
+    Properties:
+      AuthorizationType: API_KEY
+      AuthParameters:
+        ApiKeyAuthParameters:
+          ApiKeyName: authorization
+          ApiKeyValue: !Sub "Bearer ${HookToken}"
+
+  Door:
+    Type: AWS::Events::ApiDestination
+    Properties:
+      ConnectionArn: !GetAtt Hook.Arn
+      HttpMethod: POST
+      InvocationEndpoint: !Ref HookUrl
+      InvocationRateLimitPerSecond: 5
+
+  Bell:
+    Type: AWS::Events::Rule
+    Properties:
+      Description: AWS answered on an opportunity, or a lead AWS shared was accepted.
+      EventPattern:
+        source: [aws.partnercentral-selling]
+        detail-type: [Opportunity Updated, Engagement Invitation Accepted]
+        detail:
+          catalog: [!Ref Catalog]
+      Targets:
+        - Id: desk
+          Arn: !GetAtt Door.Arn
+          RoleArn: !GetAtt Messenger.Arn
+          RetryPolicy: { MaximumRetryAttempts: 3, MaximumEventAgeInSeconds: 300 }
+
+  Messenger:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: { Service: events.amazonaws.com }
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: knock
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action: events:InvokeApiDestination
+                Resource: !GetAtt Door.Arn
+
+Outputs:
+  UserName:
+    Description: Make an access key for this user and give it to the desk as AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY.
+    Value: !Ref Desk
