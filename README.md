@@ -2,7 +2,7 @@
 
 **Every lead AWS sends a partner gets a page made for that one customer. The customer uses it to work out their own case. What they do there becomes the co-sell opportunity, written by Partner Central's own agent, with who said what behind every field.**
 
-Open **https://a-page-of-their-own.founden-sites.workers.dev** and be both sides: the partner at the desk, and the customer on the phone inside it.
+Open **https://a-page-of-their-own.founden-sites.workers.dev** and be both sides: the partner at the desk, and the customer on the phone inside it. Or [watch it in under three minutes](https://www.youtube.com/watch?v=dq9CCw1z3_c) first.
 
 The practice desk has three made-up leads in the Partner Central **Sandbox**. Every visitor gets a desk of their own, so try anything.
 
