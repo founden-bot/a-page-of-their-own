@@ -22,7 +22,7 @@
         { "weeks": 2, "what": "The sensors go in while you keep working" },
         { "weeks": 1, "what": "Test nights: we open doors, your phones ring" }
       ],
-      "solution": "Night Watch: sensors on every door and freezer, a phone call to whoever is on duty within one minute, and an hourly temperature record kept for 3 years."
+      "solution": "Night Watch monitoring: sensors on every door and freezer, a phone call to whoever is on duty within one minute, and an hourly temperature record kept for 3 years."
     },
     {
       "id": "small-building",
@@ -36,7 +36,7 @@
         { "weeks": 2, "what": "The sensors go in, building by building" },
         { "weeks": 1, "what": "Test nights: we set off alarms, your phones ring" }
       ],
-      "solution": "Night Watch: sensors on heating, water pipes and doors, a phone call to whoever is on duty within one minute, and an hourly temperature record kept for 3 years."
+      "solution": "Night Watch monitoring: sensors on heating, water pipes and doors, a phone call to whoever is on duty within one minute, and an hourly temperature record kept for 3 years."
     }
   ],
   "aws": {

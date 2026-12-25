@@ -63,14 +63,17 @@ export const costSentence = (p: PageText, a: Answers): string =>
 export const buildings = (p: PageText, n: number): string => `${n} ${n === 1 ? p.building.one : p.building.many}`;
 export const callAt = (id: string): string => (id ? `${day(id.slice(0, 10))} at ${id.slice(11)}` : "");
 
+/** Their words in a sentence of ours, which ends with a full stop of its own. */
+const theirs = (t: string): string => `"${t.replace(/[.\s]+$/, "")}"`;
+
 function customerFact(k: Kind, p: PageText, a: Answers, l: Lead): string {
   const o = offer(p.offer), total = yearly(p, a);
   switch (k) {
     case "cost": return total === null ? "" : `What it costs them now, in their words: "${costSentence(p, a)}" That is ${dollars(total)} a year.${a.buildings ? ` It is about ${buildings(p, a.buildings)}.` : ""}`;
-    case "today": return a.today && `How they find out today: "${a.today}".`;
-    case "why": return [a.why && `Why now: "${a.why}".`, a.by && `It has to be working by ${day(a.by)}. For that the work starts by ${day(startBy(o, a.by))}, so ${day(startBy(o, a.by))} is the target close date, the last day to sign.`].filter(Boolean).join(" ");
+    case "today": return a.today && `How they find out today: ${theirs(a.today)}.`;
+    case "why": return [a.why && `Why now: ${theirs(a.why)}.`, a.by && `It has to be working by ${day(a.by)}. For that the work starts by ${day(startBy(o, a.by))}, so ${day(startBy(o, a.by))} is the target close date, the last day to sign.`].filter(Boolean).join(" ");
     case "who": return a.who.name && `Who else has to agree: ${a.who.name}${a.who.role ? `, ${a.who.role}` : ""}.`;
-    case "buy": return [a.buy && `How they want to buy it: "${a.buy}".`, a.onAws && `Is ${l.company} on AWS already? "${a.onAws}".`].filter(Boolean).join(" ");
+    case "buy": return [a.buy && `How they want to buy it: ${theirs(a.buy)}.`, a.onAws && `Is ${l.company} on AWS already? "${a.onAws}".`].filter(Boolean).join(" ");
     case "where": return a.where && `The first building to look at is in ${a.where}, United States.`;
     case "call": return a.call && `${person(l)} picked a call with ${owner}: ${callAt(a.call)}.`;
     case "asked": return a.asked.map((x) => `Asked: "${x.q}" ${x.known ? `Our page answered: "${x.a}"` : `Not answered yet, ${owner} will.`}`).join(" ");

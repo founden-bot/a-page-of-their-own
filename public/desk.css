@@ -13,7 +13,7 @@ nav b { display: block; font: 600 1.06rem/1.25 Bricolage, sans-serif; }
 nav .state { display: block; margin-top: 3px; color: var(--soft); font-size: .92rem; }
 nav .state.go { color: var(--accent); font-weight: 600; }
 
-main { display: grid; gap: 22px; align-content: start; min-width: 0; }
+main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; align-content: start; min-width: 0; }
 .block { background: #fff; border-radius: 20px; padding: clamp(22px, 2.6vw, 36px); box-shadow: 0 1px 2px #0b1a280f; }
 .block > h2 { font-size: 1.5rem; }
 .block > .sub { margin-top: 6px; color: var(--soft); max-width: 44em; }
@@ -78,12 +78,13 @@ details pre { margin: 12px 0 0; padding: 18px 20px; border-radius: 12px; backgro
 .good b { font: 600 1.12rem/1.3 Bricolage, sans-serif; }
 .good p { color: #3b5447; }
 
-@media (max-width: 1120px) { .both { grid-template-columns: 1fr; } .phone { position: static; margin: 0 auto; max-width: 100%; } }
+@media (max-width: 1120px) { .both { grid-template-columns: minmax(0, 1fr); } .phone { position: static; margin: 0 auto; max-width: 100%; } }
 @media (max-width: 860px) {
-  .desk { grid-template-columns: 1fr; }
+  .desk { grid-template-columns: minmax(0, 1fr); }
   nav { position: static; display: flex; overflow-x: auto; margin: 0 -18px; padding: 0 18px 4px; }
   nav button { min-width: 210px; background: #ffffff80; }
-  .rows > div { grid-template-columns: 1fr; }
+  .rows > div { grid-template-columns: minmax(0, 1fr); }
+  .wrong { flex-wrap: wrap; }
   .rows .refs { justify-content: flex-start; max-width: none; }
   .ref[data-says]:is(:hover, :focus-visible)::after { right: auto; left: 0; max-width: 76vw; }
 }
